@@ -1,13 +1,13 @@
-# Phase Memory 私有安装分发
+# Phase Memory 安装包下载
 
-此仓库仅用于已验收 Linux 安装包的私有分发，下载需要有此仓库读取权限的 GitHub 账号。
+此公开仓库用于分发已验收的 Linux 安装包。无需登录 GitHub 即可下载。
 
 在 [Release 页面](https://github.com/913540120/phase-memory-distribution/releases/tag/v0.2.0-opencode1.2.27-linux-20261202) 下载 **phase-memory-linux-x64-offline-20261201.zip** 和 **SHA256SUMS**。
 GitHub 自动显示的 Source code ZIP/TAR 只包含仓库文件，不能代替离线安装包。
 
 ```sh
-# 已在本机完成 gh auth login 后：
-gh release download v0.2.0-opencode1.2.27-linux-20261202 --repo 913540120/phase-memory-distribution --pattern 'phase-memory-linux-x64-offline-20261201.zip' --pattern 'SHA256SUMS'
+curl -fL --retry 3 -o phase-memory-linux-x64-offline-20261201.zip https://github.com/913540120/phase-memory-distribution/releases/download/v0.2.0-opencode1.2.27-linux-20261202/phase-memory-linux-x64-offline-20261201.zip
+curl -fL --retry 3 -o SHA256SUMS https://github.com/913540120/phase-memory-distribution/releases/download/v0.2.0-opencode1.2.27-linux-20261202/SHA256SUMS
 sha256sum -c SHA256SUMS
 unzip phase-memory-linux-x64-offline-20261201.zip
 cd linux-installer-2026-12-01
@@ -17,7 +17,7 @@ tar -xzf phase-memory-opencode-1.2.27-linux-x64.tar.gz -C installer
 python3 installer/install.py --prefix "$HOME/phase-memory-v1" --profile hybrid --assets "$PWD/assets" --offline
 ```
 
-也可登录 GitHub 后从网页下载。压缩包内保留完整 assets/ 目录及详细安装指南，无需另下载模型。
+也可直接用浏览器从 Release 页面的 Assets 下载，无需登录。压缩包内保留完整 assets/ 目录及详细安装指南，无需另下载模型。
 目标为 Linux x86_64/glibc/Python 3.12，官方 OpenCode 1.2.27、Bun 1.4.4。CPU 环境，无需 GPU。
 内含 E5 embedding、BGE reranker、离线运行依赖、阶段记忆插件、批量提取 CLI 和文档。
 API 密钥与用户经验库不在包中；需自行提供环境内的 V1 OpenCode 配置和 auth.json。
